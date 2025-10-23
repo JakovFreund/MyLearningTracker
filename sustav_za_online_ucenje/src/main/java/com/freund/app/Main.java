@@ -1,0 +1,110 @@
+/*
+##### Sustav za online učenje - zadatak 50
+Aplikacija omogućuje upravljanje entitetima i operacijama specifičnim za područje "Sustav za online učenje". 
+Entiteti (npr. User, Booking, Record, Item) moraju biti u paketu `entity`, dok se glavna klasa nalazi u paketu `app`. 
+Treba definirati apstraktnu klasu (npr. Person) i sučelja (npr. Reservable, Schedulable) prema potrebi domene. 
+Jedan od entiteta mora koristiti builder pattern za konstrukciju objekata.
+
+Potrebno je implementirati označene i neoznačene iznimke koje se logiraju korištenjem Logback biblioteke. 
+Kolekcije List, Set i Map koriste se za spremanje podataka, a lambda izrazi za filtriranje i sortiranje entiteta.
+
+Generičke klase, npr. EntityCollection\<T\> i Relation \<A,B\>, moraju biti implementirane. 
+Podaci za prijavu (korisničko ime i hashirana lozinka) čitaju se iz tekstualne datoteke, dok se promjene entiteta serijaliziraju u binarne datoteke.
+
+JavaFX ekrani moraju omogućiti prijavu korisnika (barem dvije uloge), upravljanje entitetima kroz TableView (CRUD operacije uz potvrdu izmjena i brisanja) 
+te prikaz povijesti promjena učitanih iz binarne datoteke.
+
+Baza podataka mora sadržavati tablice povezane s entitetima aplikacije te klasu za konekciju, izvršavanje upita i zatvaranje konekcije. 
+Niti se koriste za paralelne procese (npr. istovremeno osvježavanje podataka i spremanje promjena), uz sinkronizaciju dijeljenih resursa.
+
+Sve klase moraju biti kraće od 200 linija koda, bez SonarQube problema i s Javadoc dokumentacijom.
+*/
+
+package com.freund.app;
+
+import java.util.Scanner;
+
+import com.freund.entity.Course;
+import com.freund.entity.Enrollment;
+import com.freund.entity.User;
+
+public class Main {
+    public static void main(String[] args) {
+        User[] users = new User[5];
+        Course[] courses = new Course[5];
+        Enrollment[] enrollments = new Enrollment[5];
+
+        users[0] = new User(0, "Marko", 18);
+        users[1] = new User(1, "Ivana", 20);
+        users[2] = new User(2, "Marija", 32);
+        users[3] = new User(3, "Luka", 24);
+        users[4] = new User(4, "Matej", 30);
+
+        courses[0] = new Course(0, "Matematika", 150);
+        courses[1] = new Course(1, "Hrvatski", 250);
+        courses[2] = new Course(2, "Engleski", 200);
+        courses[3] = new Course(3, "Njemački", 100);
+        courses[4] = new Course(4, "Francuski", 300);
+
+        enrollments[0] = new Enrollment(getUser(users, "Marko"), getCourse(courses, "Matematika"));
+        enrollments[1] = new Enrollment(getUser(users, "Marko"), getCourse(courses, "Hrvatski"));
+        enrollments[2] = new Enrollment(getUser(users, "Marija"), getCourse(courses, "Matematika"));
+        enrollments[3] = new Enrollment(getUser(users, "Luka"), getCourse(courses, "Engleski"));
+        enrollments[4] = new Enrollment(getUser(users, "Matej"), getCourse(courses, "Francuski"));
+
+        boolean inputRequired = false;
+
+        if (inputRequired) {
+            Scanner sc = new Scanner(System.in);
+            for (int i = 0; i < 5; i++) {
+                System.out.print("Unesi ime korisnika: ");
+                String name = sc.nextLine();
+                System.out.print("Unesi dob: ");
+                int age = Integer.parseInt(sc.nextLine());
+                users[i] = new User(i, name, age);
+            }
+            enrollments[0] = new Enrollment(users[0], getCourse(courses, "Matematika"));
+            enrollments[1] = new Enrollment(users[0], getCourse(courses, "Hrvatski"));
+            enrollments[2] = new Enrollment(users[2], getCourse(courses, "Matematika"));
+            enrollments[3] = new Enrollment(users[3], getCourse(courses, "Engleski"));
+            enrollments[4] = new Enrollment(users[4], getCourse(courses, "Francuski"));
+            sc.close();
+        }
+
+        for (Enrollment enrollment : enrollments) {
+            User user = enrollment.getUser();
+            Course course = enrollment.getCourse();
+            System.out.println(user.getName() + " (age: " + user.getAge() + ") is enrolled in course: "
+                    + course.getName() + " (price: " + course.getPrice() + ").");
+        }
+
+        System.out.println(getYoungestUser(users).getName() + " is the youngest user.");
+    }
+
+    static User getUser(User[] users, String name) {
+        for (int i = 0; i < users.length; i++) {
+            if (users[i].getName().equals(name)) {
+                return users[i];
+            }
+        }
+        return null;
+    }
+
+    static Course getCourse(Course[] courses, String name) {
+        for (int i = 0; i < courses.length; i++) {
+            if (courses[i].getName().equals(name)) {
+                return courses[i];
+            }
+        }
+        return null;
+    }
+
+    static User getYoungestUser(User[] users) {
+        User youngest = users[0];
+        for (User u : users) {
+            if (u.getAge() < youngest.getAge())
+                youngest = u;
+        }
+        return youngest;
+    }
+}
