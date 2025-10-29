@@ -26,31 +26,27 @@ import java.util.Scanner;
 
 import com.freund.entity.Course;
 import com.freund.entity.Enrollment;
+import com.freund.entity.Person;
 import com.freund.entity.User;
 
 public class Main {
     public static void main(String[] args) {
-        User[] users = new User[5];
+        Person[] people = new Person[5];
         Course[] courses = new Course[5];
         Enrollment[] enrollments = new Enrollment[5];
 
-        users[0] = new User(0, "Marko", 18);
-        users[1] = new User(1, "Ivana", 20);
-        users[2] = new User(2, "Marija", 32);
-        users[3] = new User(3, "Luka", 24);
-        users[4] = new User(4, "Matej", 30);
+        people[0] = new User(0, "Marko", 18);
+        people[1] = new User(1, "Ivana", 20);
+        people[2] = new User(2, "Marija", 32);
+        people[3] = new User(3, "Luka", 24);
+        people[4] = new User(4, "Matej", 30);
 
-        courses[0] = new Course(0, "Matematika", 150);
+        courses[0] = new Course.Builder().id(0).name("Matematika").price(150).build();
         courses[1] = new Course(1, "Hrvatski", 250);
         courses[2] = new Course(2, "Engleski", 200);
         courses[3] = new Course(3, "Njemački", 100);
         courses[4] = new Course(4, "Francuski", 300);
 
-        enrollments[0] = new Enrollment(getUser(users, "Marko"), getCourse(courses, "Matematika"));
-        enrollments[1] = new Enrollment(getUser(users, "Marko"), getCourse(courses, "Hrvatski"));
-        enrollments[2] = new Enrollment(getUser(users, "Marija"), getCourse(courses, "Matematika"));
-        enrollments[3] = new Enrollment(getUser(users, "Luka"), getCourse(courses, "Engleski"));
-        enrollments[4] = new Enrollment(getUser(users, "Matej"), getCourse(courses, "Francuski"));
 
         boolean inputRequired = false;
 
@@ -61,15 +57,16 @@ public class Main {
                 String name = sc.nextLine();
                 System.out.print("Unesi dob: ");
                 int age = Integer.parseInt(sc.nextLine());
-                users[i] = new User(i, name, age);
+                people[i] = new User(i, name, age);
             }
-            enrollments[0] = new Enrollment(users[0], getCourse(courses, "Matematika"));
-            enrollments[1] = new Enrollment(users[0], getCourse(courses, "Hrvatski"));
-            enrollments[2] = new Enrollment(users[2], getCourse(courses, "Matematika"));
-            enrollments[3] = new Enrollment(users[3], getCourse(courses, "Engleski"));
-            enrollments[4] = new Enrollment(users[4], getCourse(courses, "Francuski"));
             sc.close();
         }
+
+        enrollments[0] = new Enrollment((User) people[0], Course.getCourse(courses, "Matematika"));
+        enrollments[1] = new Enrollment((User) people[0], Course.getCourse(courses, "Hrvatski"));
+        enrollments[2] = new Enrollment((User) people[2], Course.getCourse(courses, "Matematika"));
+        enrollments[3] = new Enrollment((User) people[3], Course.getCourse(courses, "Engleski"));
+        enrollments[4] = new Enrollment((User) people[4], Course.getCourse(courses, "Francuski"));
 
         for (Enrollment enrollment : enrollments) {
             User user = enrollment.getUser();
@@ -78,33 +75,12 @@ public class Main {
                     + course.getName() + " (price: " + course.getPrice() + ").");
         }
 
-        System.out.println(getYoungestUser(users).getName() + " is the youngest user.");
+        System.out.println(Person.getYoungestPerson(people).getName() + " is the youngest person.");
     }
 
-    static User getUser(User[] users, String name) {
-        for (int i = 0; i < users.length; i++) {
-            if (users[i].getName().equals(name)) {
-                return users[i];
-            }
-        }
-        return null;
-    }
+    
 
-    static Course getCourse(Course[] courses, String name) {
-        for (int i = 0; i < courses.length; i++) {
-            if (courses[i].getName().equals(name)) {
-                return courses[i];
-            }
-        }
-        return null;
-    }
+    
 
-    static User getYoungestUser(User[] users) {
-        User youngest = users[0];
-        for (User u : users) {
-            if (u.getAge() < youngest.getAge())
-                youngest = u;
-        }
-        return youngest;
-    }
+    
 }
