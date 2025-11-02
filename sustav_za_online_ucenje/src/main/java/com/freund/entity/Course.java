@@ -1,22 +1,38 @@
 package com.freund.entity;
 
+/**
+ * Predstavlja tečaj u sustavu.
+ * Implementira sučelja {@link Identifiable} i {@link Pricable}.
+ * Podržava Builder obrazac.
+ */
 public final class Course implements Identifiable, Pricable {
     private int id;
     private String name;
     private int price;
 
+    /**
+     * @param id    identifikator tečaja
+     * @param name  naziv tečaja
+     * @param price cijena tečaja
+     */
     public Course(int id, String name, int price) {
         this.id = id;
         this.name = name;
         this.price = price;
     }
 
+    /**
+     * @param builder Builder tečaja
+     */
     public Course(Builder builder) {
         this.id = builder.id;
         this.name = builder.name;
         this.price = builder.price;
     }
 
+    /**
+     * Implementacija Builder obrasca za klasu {@link Course}.
+     */
     public static class Builder {
         private int id;
         private String name;
@@ -37,12 +53,24 @@ public final class Course implements Identifiable, Pricable {
             return this;
         }
 
+        /**
+         * Kreira novi objekt {@link Course} na temelju podataka graditelja.
+         *
+         * @return instanca klase {@link Course}
+         */
         public Course build() {
             return new Course(this);
         }
 
     }
 
+    /**
+     * Vraća tečaj prema nazivu iz zadanog niza tečaja.
+     *
+     * @param courses niz tečaja
+     * @param name    naziv tečaja koji se traži
+     * @return tečaj s odgovarajućim nazivom ili null ako ne postoji
+     */
     public static Course getCourse(Course[] courses, String name) {
         for (int i = 0; i < courses.length; i++) {
             if (courses[i].getName().equals(name)) {
@@ -57,6 +85,7 @@ public final class Course implements Identifiable, Pricable {
         return id;
     }
 
+    @Override
     public void setId(int id) {
         this.id = id;
     }
@@ -74,6 +103,7 @@ public final class Course implements Identifiable, Pricable {
         return price;
     }
 
+    @Override
     public void setPrice(int price) {
         this.price = price;
     }

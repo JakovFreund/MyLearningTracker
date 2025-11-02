@@ -1,9 +1,17 @@
 package com.freund.entity;
 
+/**
+ * Klasa koja povezuje korisnika i tečaj.
+ * Predstavlja prijavu korisnika na određeni tečaj.
+ */
 public class Enrollment {
     private User user;
     private Course course;
 
+    /**
+     * @param user   korisnik koji je prijavljen
+     * @param course tečaj na koji je prijavljen
+     */
     public Enrollment(User user, Course course) {
         this.user = user;
         this.course = course;

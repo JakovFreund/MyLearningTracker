@@ -28,8 +28,16 @@ import com.freund.entity.Course;
 import com.freund.entity.Enrollment;
 import com.freund.entity.Person;
 import com.freund.entity.User;
+import com.freund.exception.InvalidInputException;
+import com.freund.exception.NegativeValueException;
+
+import org.slf4j.LoggerFactory;
+import org.slf4j.Logger;
 
 public class Main {
+
+    private static final Logger logger = LoggerFactory.getLogger(Main.class);
+
     public static void main(String[] args) {
         Person[] people = new Person[5];
         Course[] courses = new Course[5];
@@ -47,19 +55,38 @@ public class Main {
         courses[3] = new Course(3, "Njemački", 100);
         courses[4] = new Course(4, "Francuski", 300);
 
-
         boolean inputRequired = false;
 
         if (inputRequired) {
             Scanner sc = new Scanner(System.in);
-            for (int i = 0; i < 5; i++) {
-                System.out.print("Unesi ime korisnika: ");
-                String name = sc.nextLine();
-                System.out.print("Unesi dob: ");
-                int age = Integer.parseInt(sc.nextLine());
-                people[i] = new User(i, name, age);
+            try {
+                for (int i = 0; i < 5; i++) {
+                    System.out.print("Unesi ime korisnika: ");
+                    String name = sc.nextLine();
+
+                    int age;
+                    try {
+                        System.out.print("Unesi dob: ");
+                        age = Integer.parseInt(sc.nextLine());
+
+                    } catch (NumberFormatException e) {
+                        logger.warn("Neispravan unos: očekivan broj, dobiven tekst");
+                        throw new InvalidInputException("Unesena vrijednost nije broj");
+                    }
+
+                    if (age < 0) {
+                        logger.error("Negativna dob unesena: {}", age);
+                        throw new NegativeValueException("Dob ne može biti negativna");
+                    }
+                    people[i] = new User(i, name, age);
+                }
+            } catch (InvalidInputException e) {
+                logger.error("Greška unosa: {}", e.getMessage());
+            } catch (NegativeValueException e) {
+                logger.error("Logička greška: {}", e.getMessage());
+            } finally {
+                sc.close();
             }
-            sc.close();
         }
 
         enrollments[0] = new Enrollment((User) people[0], Course.getCourse(courses, "Matematika"));
@@ -78,9 +105,4 @@ public class Main {
         System.out.println(Person.getYoungestPerson(people).getName() + " is the youngest person.");
     }
 
-    
-
-    
-
-    
 }
