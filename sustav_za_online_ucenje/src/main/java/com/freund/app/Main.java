@@ -22,7 +22,12 @@ Sve klase moraju biti kraće od 200 linija koda, bez SonarQube problema i s Java
 
 package com.freund.app;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
 import java.util.Scanner;
+import java.util.stream.Collectors;
 
 import com.freund.entity.Course;
 import com.freund.entity.Enrollment;
@@ -39,21 +44,21 @@ public class Main {
     private static final Logger logger = LoggerFactory.getLogger(Main.class);
 
     public static void main(String[] args) {
-        Person[] people = new Person[5];
-        Course[] courses = new Course[5];
-        Enrollment[] enrollments = new Enrollment[5];
+        List<Person> people = new ArrayList<Person>();
+        List<Course> courses = new ArrayList<Course>();
+        List<Enrollment> enrollments = new ArrayList<Enrollment>();
 
-        people[0] = new User(0, "Marko", 18);
-        people[1] = new User(1, "Ivana", 20);
-        people[2] = new User(2, "Marija", 32);
-        people[3] = new User(3, "Luka", 24);
-        people[4] = new User(4, "Matej", 30);
+        people.add(new User(0, "Marko", 18));
+        people.add(new User(1, "Ivana", 20));
+        people.add(new User(2, "Marija", 32));
+        people.add(new User(3, "Luka", 24));
+        people.add(new User(4, "Matej", 30));
 
-        courses[0] = new Course.Builder().id(0).name("Matematika").price(150).build();
-        courses[1] = new Course(1, "Hrvatski", 250);
-        courses[2] = new Course(2, "Engleski", 200);
-        courses[3] = new Course(3, "Njemački", 100);
-        courses[4] = new Course(4, "Francuski", 300);
+        courses.add(new Course.Builder().id(0).name("Matematika").price(150).build());
+        courses.add(new Course(1, "Hrvatski", 250));
+        courses.add(new Course(2, "Engleski", 200));
+        courses.add(new Course(3, "Njemački", 100));
+        courses.add(new Course(4, "Francuski", 300));
 
         boolean inputRequired = false;
 
@@ -78,7 +83,7 @@ public class Main {
                         logger.error("Negativna dob unesena: {}", age);
                         throw new NegativeValueException("Dob ne može biti negativna", age);
                     }
-                    people[i] = new User(i, name, age);
+                    people.add(new User(i, name, age));
                 }
             } catch (InvalidInputException e) {
                 logger.error("Greška unosa: {}", e.getMessage());
@@ -89,11 +94,11 @@ public class Main {
             }
         }
 
-        enrollments[0] = new Enrollment((User) people[0], Course.getCourse(courses, "Matematika"));
-        enrollments[1] = new Enrollment((User) people[0], Course.getCourse(courses, "Hrvatski"));
-        enrollments[2] = new Enrollment((User) people[2], Course.getCourse(courses, "Matematika"));
-        enrollments[3] = new Enrollment((User) people[3], Course.getCourse(courses, "Engleski"));
-        enrollments[4] = new Enrollment((User) people[4], Course.getCourse(courses, "Francuski"));
+        enrollments.add(new Enrollment((User) people.get(0), Course.getCourse(courses, "Matematika")));
+        enrollments.add(new Enrollment((User) people.get(0), Course.getCourse(courses, "Hrvatski")));
+        enrollments.add(new Enrollment((User) people.get(2), Course.getCourse(courses, "Matematika")));
+        enrollments.add(new Enrollment((User) people.get(3), Course.getCourse(courses, "Engleski")));
+        enrollments.add(new Enrollment((User) people.get(4), Course.getCourse(courses, "Francuski")));
 
         for (Enrollment enrollment : enrollments) {
             User user = enrollment.getUser();
@@ -103,6 +108,29 @@ public class Main {
         }
 
         System.out.println(Person.getYoungestPerson(people).getName() + " is the youngest person.");
+
+        Map<Course, List<Enrollment>> enrollmentsByCourse = enrollments.stream()
+                .collect(Collectors.groupingBy(Enrollment::getCourse));
+
+        Course math = courses.stream()
+                .filter(c -> c.getName().equals("Matematika"))
+                .findFirst()
+                .orElse(null);
+
+        if (math != null) {
+            List<Enrollment> mathEnrollments = enrollmentsByCourse.get(math);
+            mathEnrollments.forEach(e -> System.out.println(e.getUser().getName()));
+        }
+
+        List<Person> adultsSorted = people.stream()
+                .filter(p -> p.getAge() >= 18)
+                .sorted(Comparator.comparing(Person::getName))
+                .toList();
+
+        for (Person adult : adultsSorted) {
+            System.out.println(adult.getAge() + " " + adult.getAge());
+        }
+
     }
 
 }

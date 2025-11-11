@@ -1,5 +1,7 @@
 package com.freund.entity;
 
+import java.util.List;
+
 /**
  * Predstavlja tečaj u sustavu.
  * Implementira sučelja {@link Identifiable} i {@link Pricable}.
@@ -71,13 +73,17 @@ public final class Course implements Identifiable, Pricable {
      * @param name    naziv tečaja koji se traži
      * @return tečaj s odgovarajućim nazivom ili null ako ne postoji
      */
-    public static Course getCourse(Course[] courses, String name) {
-        for (int i = 0; i < courses.length; i++) {
-            if (courses[i].getName().equals(name)) {
-                return courses[i];
+    public static Course getCourse(List<Course> courses, String name) {
+        for (Course course : courses) {
+            if (course.getName().equals(name)) {
+                return course;
             }
         }
         return null;
+    }
+
+    public static void sortByPrice(List<Course> courses) {
+        courses.sort((c1, c2) -> Integer.compare(c2.getPrice(), c1.getPrice()));
     }
 
     @Override

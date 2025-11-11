@@ -1,5 +1,8 @@
 package com.freund.entity;
 
+import java.util.Comparator;
+import java.util.List;
+
 /**
  * Apstraktna klasa koja predstavlja osnovni entitet osobe u sustavu za online učenje.
  * Sadrži zajednička svojstva i metode za sve tipove osoba (npr. korisnike, administratore).
@@ -46,13 +49,17 @@ public abstract class Person {
      * @param people niz osoba
      * @return najmlađa osoba
      */
-    public static Person getYoungestPerson(Person[] people) {
-        Person youngest = people[0];
-        for (Person u : people) {
-            if (u.getAge() < youngest.getAge())
-                youngest = u;
+    public static Person getYoungestPerson(List<Person> people) {
+        Person youngest = people.get(0);
+        for (Person person : people) {
+            if (person.getAge() < youngest.getAge())
+                youngest = person;
         }
         return youngest;
+    }
+
+    public static void sortByAge(List<Person> people) {
+        people.sort(Comparator.comparingInt(Person::getAge));
     }
 
     public String getName() {

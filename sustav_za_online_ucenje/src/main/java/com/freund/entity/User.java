@@ -6,6 +6,7 @@ package com.freund.entity;
  */
 public final class User extends Person implements Identifiable {
     private int id;
+    private Role role;
 
     /**
      * @param id jedinstveni identifikator
@@ -27,10 +28,18 @@ public final class User extends Person implements Identifiable {
         this.id = id;
     }
 
+    public Role getRole(){
+        return role;
+    }
+
+    public void setRole(Role role){
+        this.role = role;
+    }
+
     /** {@inheritDoc} */
     @Override
     public String getRoleDescription() {
-        return "Registered User";
+        return role.DESCRIPTION;
     }
     
 }
