@@ -6,6 +6,6 @@ package com.freund.exception;
  */
 public class MissingDataException extends Exception {
     public MissingDataException(String message) {
-        super(message);
+        super("Missing data: " + message);
     }
 }

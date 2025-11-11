@@ -6,6 +6,6 @@ package com.freund.exception;
  */
 public class TimeoutExceededException extends RuntimeException {
     public TimeoutExceededException(String message) {
-        super(message);
+        super("Timeout exceeded: " + message);
     }
 }

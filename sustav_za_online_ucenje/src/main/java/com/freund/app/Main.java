@@ -76,7 +76,7 @@ public class Main {
 
                     if (age < 0) {
                         logger.error("Negativna dob unesena: {}", age);
-                        throw new NegativeValueException("Dob ne može biti negativna");
+                        throw new NegativeValueException("Dob ne može biti negativna", age);
                     }
                     people[i] = new User(i, name, age);
                 }
