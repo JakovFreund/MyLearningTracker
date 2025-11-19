@@ -1,6 +1,7 @@
 package com.freund.entity;
 
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Predstavlja tečaj u sustavu.
@@ -73,13 +74,10 @@ public final class Course implements Identifiable, Pricable {
      * @param name    naziv tečaja koji se traži
      * @return tečaj s odgovarajućim nazivom ili null ako ne postoji
      */
-    public static Course getCourse(List<Course> courses, String name) {
-        for (Course course : courses) {
-            if (course.getName().equals(name)) {
-                return course;
-            }
-        }
-        return null;
+    public static Optional<Course> getCourse(List<Course> courses, String name) {
+        return courses.stream()
+                      .filter(c -> c.getName().equals(name))
+                      .findFirst();
     }
 
     public static void sortByPrice(List<Course> courses) {

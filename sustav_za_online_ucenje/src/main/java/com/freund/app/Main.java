@@ -94,11 +94,11 @@ public class Main {
             }
         }
 
-        enrollments.add(new Enrollment((User) people.get(0), Course.getCourse(courses, "Matematika")));
-        enrollments.add(new Enrollment((User) people.get(0), Course.getCourse(courses, "Hrvatski")));
-        enrollments.add(new Enrollment((User) people.get(2), Course.getCourse(courses, "Matematika")));
-        enrollments.add(new Enrollment((User) people.get(3), Course.getCourse(courses, "Engleski")));
-        enrollments.add(new Enrollment((User) people.get(4), Course.getCourse(courses, "Francuski")));
+        enrollments.add(new Enrollment((User) people.get(0), Course.getCourse(courses, "Matematika").get()));
+        enrollments.add(new Enrollment((User) people.get(0), Course.getCourse(courses, "Hrvatski").get()));
+        enrollments.add(new Enrollment((User) people.get(2), Course.getCourse(courses, "Matematika").get()));
+        enrollments.add(new Enrollment((User) people.get(3), Course.getCourse(courses, "Engleski").get()));
+        enrollments.add(new Enrollment((User) people.get(4), Course.getCourse(courses, "Francuski").get()));
 
         for (Enrollment enrollment : enrollments) {
             User user = enrollment.getUser();

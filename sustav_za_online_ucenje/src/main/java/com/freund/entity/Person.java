@@ -2,6 +2,7 @@ package com.freund.entity;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Apstraktna klasa koja predstavlja osnovni entitet osobe u sustavu za online učenje.
@@ -34,13 +35,10 @@ public abstract class Person {
      * @param name   ime koje se traži
      * @return objekt {@link Person} s traženim imenom ili null ako ne postoji
      */
-    public static Person getPerson(Person[] people, String name) {
-        for (int i = 0; i < people.length; i++) {
-            if (people[i].getName().equals(name)) {
-                return people[i];
-            }
-        }
-        return null;
+    public static Optional<Person> getPerson(List<Person> people, String name) {
+        return people.stream()
+                     .filter(p -> p.getName().equals(name))
+                     .findFirst();
     }
 
     /**
